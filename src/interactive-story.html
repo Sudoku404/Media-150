@@ -30,38 +30,69 @@
 
 <main class="story-section">
 
-    <div class="story-container">
+    <!-- Background Image -->
+    <img
+        src="../assets/images/InteractiveStory1.jpg"
+        alt=""
+        class="story-background"
+    >
 
-         <!-- Background Image -->
-        <img src="../assets/images/InteractiveStory1.jpg" alt="Backround Image" class="story-background">
+    <!-- Story Content -->
+    <div class="story-container">
 
         <!-- Story Title -->
         <h1 id="story-title">The Hike</h1>
 
         <!-- Story Description -->
         <div id="story-text">
-            Your story begins here...
+            Your friends want to go on a hike.
+            It's the end of the season, and the leaves
+            are starting to change. You do have to be home in the evening ontime for a dinner with extended family!
+
+            Do you go on the hike?
         </div>
 
         <!-- Story Choices -->
-        <div id="choices-container"></div>
+        <div id="choices-container">
 
-        <!-- Navigation Buttons -->
+            <a
+                class="choice-button"
+                href="/src/interactiveStory/chapter2.html"
+            >
+                Go on the Hike
+            </a>
+
+            <a
+                class="choice-button"
+                href="/src/interactiveStory/ending1.html"
+            >
+                Don't Go on the Hike
+            </a>
+
+        </div>
+
+
+        <!-- Navigation Controls -->
         <div class="story-controls">
 
-            <button id="back-button" type="button">
+            <a
+                class="story-control-button"
+                href="index.html"
+            >
                 Go Back
-            </button>
+            </a>
 
-            <button id="restart-button" type="button">
+            <a
+                class="story-control-button"
+                href="interactive-story.html"
+            >
                 Restart Story
-            </button>
+            </a>
 
         </div>
 
     </div>
 
 </main>
-
 </body>
 </html>

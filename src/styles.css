@@ -1,53 +1,81 @@
-:root{
+/* ==================================
+   WEBSITE COLORS
+================================== */
+
+:root {
     --base-color: #EEE9DF;
     --button: #A35139;
     --button-hover: #FFB162;
     --backround-color: #2C3B4D;
     --text-color: #C9C1B1;
     --accent-color: #FFB162;
-    --button-error: rgb(200,20,20);
+    --button-error: rgb(200, 20, 20);
 }
+
+
+/* ==================================
+   GLOBAL STYLING
+================================== */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
-html{
+
+html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
 }
 
-body{
+body {
     background-color: var(--base-color);
-    min-height:100vh;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
     display: flex;
     flex-direction: column;
 }
-header{
-    background-color:var(--backround-color);
-    position:sticky;
+
+
+/* ==================================
+   HEADER
+================================== */
+
+header {
+    background-color: var(--backround-color);
+
+    position: sticky;
     top: 0;
     z-index: 100;
 
-
     display: grid;
     grid-template-columns: 1fr auto 1fr;
-    align-items:center;
+    align-items: center;
+
     padding: 1rem 2%;
-    flex-wrap: wrap;
+    gap: 1rem;
 }
 
-header.scrolled{
+header.scrolled {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-.logo img{
+
+/* ==================================
+   WEBSITE LOGO
+================================== */
+
+.logo img {
     height: 50px;
-    max-height:50px;
+    max-height: 50px;
     min-height: 30px;
+
     border-radius: 20%;
+
     transition: transform 0.3s ease;
 }
 
@@ -55,66 +83,126 @@ header.scrolled{
     transform: scale(1.05);
 }
 
-nav ul{
+
+/* ==================================
+   NAVIGATION
+================================== */
+
+nav ul {
     display: flex;
     flex-direction: row;
     align-items: center;
+
     margin: 0;
     padding: 0;
+
     gap: 0.5rem;
 }
 
-nav ul li{
+nav ul li {
     display: block;
 }
 
-nav ul li a{
+nav ul li a {
     display: inline-block;
+
     background-color: var(--button);
     color: var(--text-color);
+
     font-size: 1rem;
     text-decoration: none;
+
     padding: 0.5rem 1rem;
+
     border-radius: 3px;
+
     transition: all 0.3s ease;
 }
 
-nav ul li a:hover{
+nav ul li a:hover {
     background-color: var(--button-hover);
+    color: var(--backround-color);
     text-decoration: none;
 }
 
-.image-container{
-    background-size: cover;
-    transition: background-image 0.3s ease;
-    position: relative;
-    text-align: center;
-    width: 100%;
+
+/* ==================================
+   INTERACTIVE STORY HEADER BUTTON
+================================== */
+
+.story-button {
+    justify-self: end;
+
+    display: inline-block;
+
+    background-color: var(--button);
+    color: var(--text-color);
+
+    font-size: 1rem;
+    text-decoration: none;
+
+    padding: 0.5rem 1rem;
+
+    border-radius: 3px;
+
+    transition: all 0.3s ease;
 }
 
-.image-title{
+.story-button:hover {
+    background-color: var(--button-hover);
+    color: var(--backround-color);
+    text-decoration: none;
+}
+
+
+/* ==================================
+   HOME PAGE
+================================== */
+
+.image-container {
+    position: relative;
+
+    width: 100%;
+
+    background-size: cover;
+
+    text-align: center;
+
+    transition: background-image 0.3s ease;
+}
+
+.image-title {
     position: absolute;
+
     top: 50%;
     left: 50%;
+
     transform: translate(-50%, -50%);
+
     color: var(--text-color);
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
     font-size: clamp(2rem, 5vw, 3.5rem);
     font-weight: lighter;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
-    padding: 0 1rem;
 
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+
+    padding: 0 1rem;
 }
 
 .cover-image {
+    display: block;
+
     width: 100%;
     height: auto;
     max-height: 100%;
+
     object-fit: cover;
-    display: block;
 }
 
-/* Creative Statement Background Section */
+
+/* ==================================
+   CREATIVE STATEMENT SECTION
+================================== */
 
 .statement-section {
     width: 100%;
@@ -133,62 +221,79 @@ nav ul li a:hover{
 }
 
 
-/* Translucent Statement Container */
+/* Creative Statement Container */
 
 .Statement {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
+
     gap: 3rem;
+
     width: 100%;
     max-width: 1600px;
+
     padding: 3rem;
+
     background: var(--button);
+
     border: 1px solid rgba(238, 233, 223, 0.35);
     border-radius: 20px;
+
     backdrop-filter: blur(10px);
+
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
 }
+
+
+/* Statement Image */
 
 .statement-image {
     width: 35%;
     max-width: 350px;
     height: auto;
+
     object-fit: cover;
+
     border-radius: 15px;
+
     border: 2px solid rgba(238, 233, 223, 0.4);
 }
 
 
-/* Statement Text Container */
+/* Statement Content */
 
 .statement-content {
     flex: 1;
+
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 
-/* Creative Statement Text */
+/* Statement Text */
 
 .creative-statement {
     color: var(--text-color);
+
     font-size: clamp(1.2rem, 2vw, 1.8rem);
     font-weight: normal;
+
     line-height: 1.8;
     text-align: left;
 }
 
 
-
-/* Written Reflections Section */
+/* ==================================
+   WRITTEN REFLECTIONS SECTION
+================================== */
 
 .written-reflections-section {
     width: 100%;
+
     padding: 60px 20px;
-    box-sizing: border-box;
 }
 
 
@@ -199,9 +304,11 @@ nav ul li a:hover{
     justify-content: center;
     align-items: stretch;
     flex-wrap: wrap;
+
     gap: 40px;
 
     max-width: 1200px;
+
     margin: 0 auto;
 }
 
@@ -210,7 +317,9 @@ nav ul li a:hover{
 
 .selection-link {
     display: block;
+
     flex: 1 1 300px;
+
     max-width: 500px;
 
     text-decoration: none;
@@ -229,10 +338,12 @@ nav ul li a:hover{
     height: 100%;
 
     overflow: hidden;
+
     border-radius: 10px;
 
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 
@@ -240,11 +351,15 @@ nav ul li a:hover{
 
 .selection-image {
     display: block;
+
     width: 100%;
     height: 300px;
 
     object-fit: cover;
+
     border-radius: 10px;
+
+    transition: filter 0.3s ease;
 }
 
 
@@ -256,14 +371,16 @@ nav ul li a:hover{
 
     font-size: 1.5rem;
     font-weight: bold;
+
     text-align: center;
 }
 
 
-/* Hover Effects */
+/* Selection Hover Effects */
 
 .selection-link:hover .selection {
     transform: translateY(-8px);
+
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
@@ -271,48 +388,46 @@ nav ul li a:hover{
     filter: brightness(0.85);
 }
 
-.selection-image {
-    transition: filter 0.3s ease;
-}
 
-/*-----------------------------------
-    Written Reflection Article
------------------------------------*/
+/* ==================================
+   WRITTEN REFLECTION ARTICLE
+================================== */
 
 .reflection-section {
     display: flex;
     justify-content: center;
 
     width: 100%;
-    padding: 60px 20px;
 
-    box-sizing: border-box;
+    padding: 60px 20px;
 }
 
 
-/* Main Reflection Container */
+/* Reflection Content */
 
 .reflection-content {
-    width: 100%;
-    max-width: 900px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    width: 100%;
+    max-width: 900px;
 }
 
 
 /* Reflection Image */
 
 .reflection-image {
+    display: block;
+
     width: 100%;
     max-width: 800px;
     height: auto;
 
-    display: block;
     object-fit: cover;
 
     border-radius: 10px;
+
     margin-bottom: 40px;
 }
 
@@ -324,13 +439,14 @@ nav ul li a:hover{
 
     font-size: 2rem;
     font-weight: bold;
+
     text-align: center;
 
     margin-bottom: 40px;
 }
 
 
-/* Reflection Paragraph Container */
+/* Reflection Text */
 
 .reflection-text {
     width: 100%;
@@ -342,15 +458,12 @@ nav ul li a:hover{
     text-align: left;
 }
 
-
-/* Individual Paragraphs */
-
 .reflection-text p {
     margin-bottom: 25px;
 }
 
 
-/* Back Button */
+/* Reflection Back Button */
 
 .reflection-back {
     display: inline-block;
@@ -359,6 +472,7 @@ nav ul li a:hover{
     padding: 15px 25px;
 
     text-decoration: none;
+
     font-size: 1rem;
     font-weight: bold;
 
@@ -368,13 +482,11 @@ nav ul li a:hover{
     color: inherit;
     background: transparent;
 
-    transition: background-color 0.3s ease,
-                color 0.3s ease,
-                transform 0.3s ease;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
 }
-
-
-/* Back Button Hover */
 
 .reflection-back:hover {
     background-color: #333;
@@ -383,42 +495,26 @@ nav ul li a:hover{
     transform: translateY(-3px);
 }
 
+
+/* Stargazing Image */
+
 .stargazing-image {
+    display: block;
+
     width: 50%;
     max-width: 800px;
     height: auto;
-    display: block;
+
     margin: 20px auto;
+
     object-fit: contain;
 }
 
-/* Interactive Story Button */
-
-.story-button {
-    justify-self: end;
-
-    display: inline-block;
-    background-color: var(--button);
-    color: var(--text-color);
-
-    font-size: 1rem;
-    text-decoration: none;
-
-    padding: 0.5rem 1rem;
-    border-radius: 3px;
-
-    transition: all 0.3s ease;
-}
-
-.story-button:hover {
-    background-color: var(--button-hover);
-    text-decoration: none;
-}
 
 /* ==================================
-   INTERACTIVE STORY BACKGROUND
+   INTERACTIVE STORY SECTION
 ================================== */
- 
+
 .story-section {
     position: relative;
 
@@ -426,160 +522,406 @@ nav ul li a:hover{
     justify-content: center;
     align-items: center;
 
+    flex: 1;
+
     min-height: calc(100vh - 82px);
+    min-height: calc(100dvh - 82px);
+
     width: 100%;
 
     padding: 60px 20px;
 
     overflow: hidden;
+
     isolation: isolate;
 }
 
-/* Background Image */
+
+/* ==================================
+   INTERACTIVE STORY BACKGROUND
+================================== */
 
 .story-background {
     position: absolute;
-    width: 100%;
-    height: 100%;
+
     top: 0;
     left: 0;
+
+    width: 100%;
+    height: 100%;
+
     object-fit: cover;
     object-position: center;
-    filter: blur(10px) brightness(0.6);
+
+    filter: blur(8px) brightness(0.65);
+
     transform: scale(1.05);
+
     z-index: -1;
+
+    pointer-events: none;
 }
 
-/* Story Content Container */
+
+/* ==================================
+   STORY CONTENT CONTAINER
+================================== */
 
 .story-container {
     position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
     width: 100%;
-    max-width: 850px;
+    max-width: 900px;
+
     padding: 50px 40px;
+
+    background-color: rgba(44, 59, 77, 0.85);
+
+    border: 1px solid rgba(238, 233, 223, 0.35);
+    border-radius: 20px;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+
     text-align: center;
-    background-color: rgba(44, 59, 77, 0.75);
-    border: 1px solid rgba(238, 233, 223, 0.3);
-    border-radius: 15px;
-    backdrop-filter: blur(5px);
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+
     z-index: 1;
 }
 
-/* Interactive Story */
+
+/* ==================================
+   STORY TITLE
+================================== */
 
 #story-title {
     color: var(--accent-color);
- 
+
     font-size: clamp(2rem, 5vw, 3.5rem);
     font-weight: normal;
- 
+
     text-align: center;
- 
+
     margin-bottom: 35px;
+
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
 }
- 
+
+
+/* ==================================
+   STORY DESCRIPTION
+================================== */
 
 #story-text {
-    color: var(--base-color);
- 
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-    line-height: 1.9;
- 
+    width: 100%;
+    max-width: 750px;
+
+    color: var(--text-color);
+
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    font-weight: normal;
+
+    line-height: 1.8;
+
     text-align: center;
- 
+
     margin-bottom: 40px;
- 
+
     white-space: pre-line;
 }
- 
+
+
+/* ==================================
+   STORY CHOICES CONTAINER
+================================== */
+
 #choices-container {
     display: flex;
     flex-direction: column;
- 
     align-items: center;
- 
-    gap: 15px;
- 
+
     width: 100%;
+
+    gap: 20px;
 }
- 
- 
-/* Individual Choice Buttons */
- 
+
+
+/* ==================================
+   STORY CHOICE LINKS
+================================== */
+
 .choice-button {
+    display: block;
+
     width: 100%;
     max-width: 550px;
- 
-    padding: 16px 25px;
- 
+
+    padding: 15px 25px;
+
     background-color: var(--button);
- 
-    color: var(--base-color);
- 
-    border: none;
+    color: var(--text-color);
+
+    border: 1px solid rgba(238, 233, 223, 0.35);
     border-radius: 8px;
- 
-    font-size: 1.1rem;
- 
+
+    font-size: 1.2rem;
+
+    text-decoration: none;
+    text-align: center;
+
     cursor: pointer;
- 
-    transition: all 0.3s ease;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
- 
- 
-/* Hover Effects */
- 
+
+
+/* Choice Hover */
+
 .choice-button:hover {
     background-color: var(--button-hover);
- 
     color: var(--backround-color);
- 
+
     transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+    text-decoration: none;
 }
- 
-/* Story Navigation */
+
+
+/* ==================================
+   STORY NAVIGATION CONTAINER
+================================== */
 
 .story-controls {
     display: flex;
- 
+    flex-direction: row;
     justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    width: 100%;
+
     gap: 20px;
- 
+
     margin-top: 45px;
 }
- 
- 
-/* Back and Restart Buttons */
- 
-.story-controls button {
+
+
+/* ==================================
+   STORY CONTROL LINKS
+================================== */
+
+.story-control-button {
+    display: inline-block;
+
     padding: 12px 25px;
- 
+
     background-color: transparent;
- 
-    border: 2px solid var(--accent-color);
-    border-radius: 6px;
- 
     color: var(--accent-color);
- 
+
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+
     font-size: 1rem;
- 
+
+    text-decoration: none;
+    text-align: center;
+
     cursor: pointer;
- 
-    transition: all 0.3s ease;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
 }
- 
- 
-.story-controls button:hover {
+
+
+/* Story Control Hover */
+
+.story-control-button:hover {
     background-color: var(--accent-color);
- 
     color: var(--backround-color);
+
+    transform: translateY(-3px);
+
+    text-decoration: none;
 }
- 
- 
-.story-controls button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+
+
+/* Keyboard Navigation */
+
+.choice-button:focus-visible,
+.story-control-button:focus-visible,
+.story-button:focus-visible,
+nav ul li a:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 4px;
 }
- 
- 
+
+
+/* ==================================
+   TABLET RESPONSIVENESS
+================================== */
+
+@media (max-width: 900px) {
+
+    header {
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+    }
+
+    nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        justify-self: center;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .story-button {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .Statement {
+        flex-direction: column;
+        padding: 2rem;
+    }
+
+    .statement-image {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .story-section {
+        min-height: 100%;
+    }
+
+}
+
+
+/* ==================================
+   MOBILE RESPONSIVENESS
+================================== */
+
+@media (max-width: 768px) {
+
+    /* Header */
+
+    header {
+        padding: 1rem;
+    }
+
+    nav ul {
+        gap: 0.5rem;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .story-button {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+
+    /* Creative Statement */
+
+    .statement-section {
+        padding: 3rem 1rem;
+    }
+
+    .Statement {
+        gap: 2rem;
+        padding: 2rem 1.5rem;
+    }
+
+    .creative-statement {
+        font-size: 1.2rem;
+    }
+
+
+    /* Written Reflections */
+
+    .selector-section {
+        gap: 25px;
+    }
+
+    .selection-image {
+        height: 220px;
+    }
+
+    .reflection-section {
+        padding: 40px 15px;
+    }
+
+    .reflection-title {
+        font-size: 1.7rem;
+    }
+
+    .stargazing-image {
+        width: 90%;
+    }
+
+
+    /* Interactive Story */
+
+    .story-section {
+        padding: 30px 15px;
+    }
+
+    .story-container {
+        padding: 35px 20px;
+    }
+
+    #story-title {
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+    }
+
+    #story-text {
+        font-size: 1.2rem;
+        line-height: 1.7;
+
+        margin-bottom: 30px;
+    }
+
+    #choices-container {
+        gap: 15px;
+    }
+
+    .choice-button {
+        font-size: 1.1rem;
+        padding: 15px 20px;
+    }
+
+    .story-controls {
+        flex-direction: column;
+
+        gap: 15px;
+
+        margin-top: 35px;
+    }
+
+    .story-control-button {
+        width: 100%;
+        max-width: 300px;
+    }
+
+}
